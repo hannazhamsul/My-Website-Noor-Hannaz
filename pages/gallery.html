@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Hannaz Hamsul">
+  <meta name="description" content="Photos of Hannaz Hamsul, her friends, sports and travel, plus a video and her top 3 songs.">
+  <title>Gallery | Hannaz Hamsul</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23C6DCF0' stroke='%232F5B86' stroke-width='3'/%3E%3Cpath d='M18 20v24M18 32h12M30 20v24M36 20v24M36 32h12M48 20v24' fill='none' stroke='%231E2F40' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+
+  <!-- Fonts: Fraunces (headings) and DM Sans (body). The CSS falls back to Georgia / system fonts if offline. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;display=swap">
+
+  <!-- My own stylesheet and script -->
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/main.js" defer></script>
+</head>
+
+<body data-root="../">
+<div id="top"></div>
+<a class="skip-link" href="#main">Skip to main content</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<!-- ============ TOOLBAR: clock, accessibility tools ============ -->
+<div class="toolbar">
+  <div class="toolbar-inner">
+    <p>Time in Segamat: <span id="clock">00:00:00</span></p>
+    <div class="tools" role="group" aria-label="Reading options">
+      <button type="button" id="size-down" aria-label="Make text smaller">A&minus;</button>
+      <button type="button" id="size-up" aria-label="Make text larger">A+</button>
+      <button type="button" id="toggle-contrast" aria-pressed="false">High contrast</button>
+      <button type="button" id="toggle-textonly" aria-pressed="false">Text-only mode</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ HEADER AND NAVIGATION ============ -->
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html"><img src="../images/logo.svg" width="36" height="36" alt="">Hannaz Hamsul</a>
+    <nav class="main-nav" aria-label="Main">
+      <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../pages/biodata.html">Biodata</a></li>
+          <li><a href="../pages/experience.html">Experience</a></li>
+          <li><a href="../pages/education.html">Education</a></li>
+          <li><a href="../pages/family.html">Family</a></li>
+          <li><a href="../pages/gallery.html" aria-current="page">Gallery</a></li>
+          <li><a href="../pages/links.html">Links</a></li>
+      </ul>
+    </nav>
+    <form id="search-form" class="search" role="search">
+      <label class="visually-hidden" for="site-search">Search this site</label>
+      <input id="site-search" type="search" placeholder="Search this site" autocomplete="off">
+      <ul id="search-results" class="search-results" aria-live="polite" hidden></ul>
+    </form>
+  </div>
+</header>
+
+<!-- ============ MAIN CONTENT ============ -->
+<main id="main">
+<!-- ===== PAGE HEADING ===== -->
+<section class="page-head">
+  <div class="wrap">
+    <p class="crumbs"><a href="../index.html">Home</a> / Gallery</p>
+    <h1>Gallery</h1>
+    <p>Me, my friends, sports, travel, a video and my top 3 songs. Click any photo to enlarge it.</p>
+      <nav aria-label="On this page">
+      <ul class="jump">
+        <li><a href="#me">Me</a></li>
+        <li><a href="#childhood">Childhood friends</a></li>
+        <li><a href="#university">University friends</a></li>
+        <li><a href="#sports">Sports</a></li>
+        <li><a href="#travel">Travel</a></li>
+        <li><a href="#video">Video</a></li>
+        <li><a href="#audio">Top 3 songs</a></li>
+      </ul>
+      </nav>
+  </div>
+</section>
+
+<!-- ===== ME ===== -->
+<section class="section" id="me" aria-labelledby="me-title">
+  <div class="wrap">
+    <h2 id="me-title">Me</h2>
+    <div class="gallery">
+      <figure>
+        <a href="../images/Me1.jpeg" data-lightbox data-caption="Photo of me 1">
+          <img src="../images/Me1.jpeg" width="800" height="600" alt="Photo of me 1 (placeholder picture)" loading="lazy">
+        </a>
+        <figcaption>Photo of me 1</figcaption>
+      </figure>
+      <figure>
+        <a href="../images/Me2.jpeg" data-lightbox data-caption="Photo of me 2">
+          <img src="../images/Me2.jpeg" width="800" height="600" alt="Photo of me 2 (placeholder picture)" loading="lazy">
+        </a>
+        <figcaption>Photo of me 2</figcaption>
+      </figure>
+      <figure>
+        <a href="../images/Me3.jpeg" data-lightbox data-caption="Photo of me 3">
+          <img src="../images/Me3.jpeg" width="800" height="600" alt="Photo of me 3 (placeholder picture)" loading="lazy">
+        </a>
+        <figcaption>Photo of me 3</figcaption>
+      </figure>
+      <figure>
+        <a href="../images/Me4.png" data-lightbox data-caption="Photo of me 4">
+          <img src="../images/Me4.png" width="800" height="600" alt="Photo of me 4 (placeholder picture)" loading="lazy">
+        </a>
+        <figcaption>Photo of me 4</figcaption>
+      </figure>
+    </div>
+    <p style="margin-top:1rem"></p>
+  </div>
+</section>
+
+<!-- ===== CHILDHOOD FRIENDS ===== -->
+<section class="band section" id="childhood" aria-labelledby="childhood-title">
+  <div class="wrap">
+    <h2 id="childhood-title">Childhood friends</h2>
+    <div class="gallery">
+      <figure>
+        <a href="../images/CF1.jpeg" data-lightbox data-caption="Childhood friends 1">
+          <img src="../images/CF1.jpeg" width="800" height="600" alt="Childhood friends 1 (placeholder picture)" loading="lazy">
+        </a>
+        <figcaption>Childhood friends 1</figcaption>
+      </figure>
+      <figure>
+        <a href="../images/CF2.jpeg" data-lightbox data-caption="Childhood friends 2">
+          <img src="../images/CF2.jpeg" width="800" height="600" alt="Childhood friends 2 (placeholder picture)" loading="lazy">
+        </a>
+        <figcaption>Childhood friends 2</figcaption>
+      </figure>
+      <figure>
+        <a href="../images/CF3.jpeg" data-lightbox data-caption="Childhood friends 3">
+          <img src="../images/CF3.jpeg" width="800" height="600" alt="Childhood friends 3 (placeholder picture)" loading="lazy">
+        </a>
+        <figcaption>Childhood friends 3</figcaption>
+      </figure>
+      <figure>
+        <a href="../images/CF4.jpeg" data-lightbox data-caption="Childhood friends 4">
+          <img src="../images/CF4.jpeg" width="800" height="600" alt="Childhood friends 4 (placeholder picture)" loading="lazy">
+        </a>
+        <figcaption>Childhood friends 4</figcaption>
+      </figure>
+    </div>
+    <p style="margin-top:1rem"></p>
+  </div>
+</section>
+
+<!-- ===== UNIVERSITY FRIENDS ===== -->
+<section class="section" id="university" aria-labelledby="university-title">
+  <div class="wrap">
+    <h2 id="university-title">University friends</h2>
+    <div class="gallery">
+      <figure>
+        <a href="../images/UF1.jpeg" data-lightbox data-caption="University friends 1">
+          <img src="../images/UF1.jpeg" width="800" height="600" alt="University friends 1 (placeholder picture)" loading="lazy">
+        </a>
+        <figcaption>University friends 1</figcaption>
+      </figure>
+      <figure>
+        <a href="../images/UF2.jpeg" data-lightbox data-caption="University friends 2">
+          <img src="../images/UF2.jpeg" width="800" height="600" alt="University friends 2 (placeholder picture)" loading="lazy">
+        </a>
+        <figcaption>University friends 2</figcaption>
+      </figure>
+      <figure>
+        <a href="../images/UF3.jpeg" data-lightbox data-caption="University friends 3">
+          <img src="../images/UF3.jpeg" width="800" height="600" alt="University friends 3 (placeholder picture)" loading="lazy">
+        </a>
+        <figcaption>University friends 3</figcaption>
+      </figure>
+      <figure>
+        <a href="../images/UF4.jpeg" data-lightbox data-caption="University friends 4">
+          <img src="../images/UF4.jpeg" width="800" height="600" alt="University friends 4 (placeholder picture)" loading="lazy">
+        </a>
+        <figcaption>University friends 4</figcaption>
+      </figure>
+    </div>
+    <p style="margin-top:1rem"></p>
+  </div>
+</section>
+
+<!-- ===== SPORTS ===== -->
+<section class="band section" id="sports" aria-labelledby="sports-title">
+  <div class="wrap">
+    <h2 id="sports-title">Sports</h2>
+    <div class="gallery">
+      <figure>
+        <a href="../images/Sports1.jpeg" data-lightbox data-caption="Sports photo 1">
+          <img src="../images/Sports1.jpeg" width="800" height="600" alt="Sports photo 1 (placeholder picture)" loading="lazy">
+        </a>
+        <figcaption>Sports photo 1</figcaption>
+      </figure>
+      <figure>
+        <a href="../images/Sports2.jpeg" data-lightbox data-caption="Sports photo 2">
+          <img src="../images/Sports2.jpeg" width="800" height="600" alt="Sports photo 2 (placeholder picture)" loading="lazy">
+        </a>
+        <figcaption>Sports photo 2</figcaption>
+      </figure>
+      <figure>
+        <a href="../images/Sports3.jpeg" data-lightbox data-caption="Sports photo 3">
+          <img src="../images/Sports3.jpeg" width="800" height="600" alt="Sports photo 3 (placeholder picture)" loading="lazy">
+        </a>
+        <figcaption>Sports photo 3</figcaption>
+      </figure>
+      <figure>
+        <a href="../images/Sports4.jpeg" data-lightbox data-caption="Sports photo 4">
+          <img src="../images/Sports4.jpeg" width="800" height="600" alt="Sports photo 4 (placeholder picture)" loading="lazy">
+        </a>
+        <figcaption>Sports photo 4</figcaption>
+      </figure>
+      <figure>
+        <img src="../images/gallery/football-bounce.gif" width="240" height="240" alt="Animated picture of a football bouncing" style="margin:0 auto">
+        <figcaption>An animated GIF for fun</figcaption>
+      </figure>
+    </div>
+    <p style="margin-top:1rem"></p>
+  </div>
+</section>
+
+<!-- ===== TRAVEL ===== -->
+<section class="section" id="travel" aria-labelledby="travel-title">
+  <div class="wrap">
+    <h2 id="travel-title">Travel</h2>
+    <div class="gallery">
+      <figure>
+        <a href="../images/Travel1.jpeg" data-lightbox data-caption="Travel photo 1">
+          <img src="../images/Travel1.jpeg" width="800" height="600" alt="Travel photo 1 (placeholder picture)" loading="lazy">
+        </a>
+        <figcaption>Travel photo 1</figcaption>
+      </figure>
+      <figure>
+        <a href="../images/Travel2.jpeg" data-lightbox data-caption="Travel photo 2">
+          <img src="../images/Travel2.jpeg" width="800" height="600" alt="Travel photo 2 (placeholder picture)" loading="lazy">
+        </a>
+        <figcaption>Travel photo 2</figcaption>
+      </figure>
+      <figure>
+        <a href="../images/Travel3.jpeg" data-lightbox data-caption="Travel photo 3">
+          <img src="../images/Travel3.jpeg" width="800" height="600" alt="Travel photo 3 (placeholder picture)" loading="lazy">
+        </a>
+        <figcaption>Travel photo 3</figcaption>
+      </figure>
+      <figure>
+        <a href="../images/Travel4.jpeg" data-lightbox data-caption="Travel photo 4">
+          <img src="../images/Travel4.jpeg" width="800" height="600" alt="Travel photo 4 (placeholder picture)" loading="lazy">
+        </a>
+        <figcaption>Travel photo 4</figcaption>
+      </figure>
+    </div>
+    <p style="margin-top:1rem"></p>
+  </div>
+</section>
+
+<!-- ===== VIDEO ===== -->
+<section class="band section" id="video" aria-labelledby="video-title">
+  <div class="wrap">
+    <h2 id="video-title">Video</h2>
+    <div class="media-box">
+      <!-- The browser plays the first file it finds. Put your own video at media/video/my-video.mp4 -->
+      <video controls preload="metadata" poster="../images/VideoPIC1.jpeg" width="900" height="150">
+        <source src="../images/Video1.mp4" type="video/mp4">
+        <source src="../media/video/placeholder.mp4" type="video/mp4">
+        <track kind="captions" src="../media/video/captions.vtt" srclang="en" label="English" default>
+        <p>Your browser cannot play this video. <a href="../images/Video1.mp4">Download it instead</a>.</p>
+      </video>
+      <p>This is a video edited by me of my university friends</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TOP 3 SONGS ===== -->
+<section class="section" id="audio" aria-labelledby="audio-title">
+  <div class="wrap">
+    <h2 id="audio-title">My top 3 songs</h2>
+    <ol class="top3">
+        <li>
+          <h3>When You Love Someone</h3>
+          <p>DAY6</p>
+          <!-- Put your own file at media/audio/song-1.mp3 -->
+          <audio controls preload="none" aria-label="Top song 1">
+            <source src="../images/DAY6 (데이식스) - When You Love Someone (그렇더라고요) (Han_Rom_Eng) Color Coded Lyrics_한국어 가사 [Vw38mc5Aui4].mp3" type="audio/mpeg">
+            <source src="../media/audio/placeholder-silence.wav" type="audio/wav">
+            <p>Your browser cannot play this audio.</p>
+          </audio>
+        </li>
+        <li>
+          <h3>Growl (Korean Ver.)</h3>
+          <p>EXO</p>
+          <!-- Put your own file at media/audio/song-2.mp3 -->
+          <audio controls preload="none" aria-label="Top song 2">
+            <source src="../images/EXO 엑소 '으르렁 (Growl)' MV (Korean Ver.) [I3dezFzsNss].mp3" type="audio/mpeg">
+            <source src="../media/audio/placeholder-silence.wav" type="audio/wav">
+            <p>Your browser cannot play this audio.</p>
+          </audio>
+        </li>
+        <li>
+          <h3>Almost Is Never Enough</h3>
+          <p>Ariana Grande, ft. Nathan Sykes</p>
+          <!-- Put your own file at media/audio/song-3.mp3 -->
+          <audio controls preload="none" aria-label="Top song 3">
+            <source src="../images/Ariana Grande - Almost Is Never Enough (Official Video) ft. Nathan Sykes [b87dBaL4qI0].mp3" type="audio/mpeg">
+            <source src="../media/audio/placeholder-silence.wav" type="audio/wav">
+            <p>Your browser cannot play this audio.</p>
+          </audio>
+        </li>
+    </ol>
+    <p style="margin-top:1rem"></p>
+  </div>
+</section>
+
+<!-- Photo pop-up used by main.js -->
+<dialog id="lightbox" aria-label="Enlarged photo">
+  <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="">
+  <p></p>
+  <button type="button" class="btn ghost">Close</button>
+</dialog>
+
+</main>
+
+<!-- ============ FOOTER: ownership, contact, dates ============ -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <section aria-labelledby="owner-title">
+        <h2 id="owner-title">Statement of responsibility</h2>
+        <p>This website is designed, written and maintained by <strong>Hannaz Hamsul</strong>, a Diploma in Information Management student at UiTM Segamat, as her individual project for <abbr title="Introduction to Web Content Management and Design">IMD318</abbr>. All content is &copy; 2026 Hannaz Hamsul unless stated otherwise. This is a student website and not an official <abbr title="Universiti Teknologi MARA">UiTM</abbr> website.</p>
+      </section>
+      <section aria-labelledby="contact-title">
+        <h2 id="contact-title">Author and contact</h2>
+        <address>
+          Hannaz Hamsul<br>
+          UiTM ID 2024642468 &middot; Class JSI1105D<br>
+          Diploma in Information Management, UiTM Segamat<br>
+          Email: <a href="mailto:hannazhamsul@gmail.com">hannazhamsul@gmail.com</a><br>
+          Phone: <a href="tel:+601167483837">+60 11-6748 3837</a>
+        </address>
+      </section>
+      <section aria-labelledby="dates-title">
+        <h2 id="dates-title">Dates</h2>
+        <ul>
+          <li>Created: <time datetime="2026-11-29">29 November 2026</time></li>
+          <li>Last updated: <time datetime="2026-11-29">29 November 2026</time></li>
+          <li>Information checked: <time datetime="2026-11-29">29 November 2026</time></li>
+        </ul>
+        <p><a href="../pages/sitemap.html">Sitemap</a> &middot; <a href="../pages/reflection.html">Reflection</a> &middot; <a href="#top">Back to top</a></p>
+      </section>
+    </div>
+    <p class="fine">Built by hand with HTML, CSS and JavaScript. No templates or website builders.</p>
+  </div>
+</footer>
+
+<button type="button" class="to-top" id="to-top" aria-label="Back to top">&uarr;</button>
+</body>
+</html>

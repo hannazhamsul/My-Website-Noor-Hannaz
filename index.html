@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Hannaz Hamsul">
+  <meta name="description" content="Personal website of Hannaz Hamsul, a Diploma in Information Management student at UiTM Segamat who loves sports and travel, with live Malaysia weather.">
+  <title>Home | Hannaz Hamsul</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23C6DCF0' stroke='%232F5B86' stroke-width='3'/%3E%3Cpath d='M18 20v24M18 32h12M30 20v24M36 20v24M36 32h12M48 20v24' fill='none' stroke='%231E2F40' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+
+  <!-- Fonts: Fraunces (headings) and DM Sans (body). The CSS falls back to Georgia / system fonts if offline. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;display=swap">
+
+  <!-- My own stylesheet and script -->
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+
+<body data-root="">
+<div id="top"></div>
+<a class="skip-link" href="#main">Skip to main content</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<!-- ============ TOOLBAR: clock, accessibility tools ============ -->
+<div class="toolbar">
+  <div class="toolbar-inner">
+    <p>Time in Segamat: <span id="clock">00:00:00</span></p>
+    <div class="tools" role="group" aria-label="Reading options">
+      <button type="button" id="size-down" aria-label="Make text smaller">A&minus;</button>
+      <button type="button" id="size-up" aria-label="Make text larger">A+</button>
+      <button type="button" id="toggle-contrast" aria-pressed="false">High contrast</button>
+      <button type="button" id="toggle-textonly" aria-pressed="false">Text-only mode</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ HEADER AND NAVIGATION ============ -->
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html"><img src="images/logo.svg" width="36" height="36" alt="">Hannaz Hamsul</a>
+    <nav class="main-nav" aria-label="Main">
+      <ul>
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="pages/biodata.html">Biodata</a></li>
+          <li><a href="pages/experience.html">Experience</a></li>
+          <li><a href="pages/education.html">Education</a></li>
+          <li><a href="pages/family.html">Family</a></li>
+          <li><a href="pages/gallery.html">Gallery</a></li>
+          <li><a href="pages/links.html">Links</a></li>
+      </ul>
+    </nav>
+    <form id="search-form" class="search" role="search">
+      <label class="visually-hidden" for="site-search">Search this site</label>
+      <input id="site-search" type="search" placeholder="Search this site" autocomplete="off">
+      <ul id="search-results" class="search-results" aria-live="polite" hidden></ul>
+    </form>
+  </div>
+</header>
+
+<!-- ============ MAIN CONTENT ============ -->
+<main id="main">
+
+<!-- ===== HERO: name + live weather scene ===== -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="greeting" id="greeting">Hello, and welcome!</p>
+      <h1 id="hero-title">Hannaz<br>Hamsul</h1>
+      <p class="lead">Diploma in Information Management student at <abbr title="Universiti Teknologi MARA">UiTM</abbr> Segamat. I love sports, I love to travel, and I am learning to build websites by hand.</p>
+      <div class="hero-actions">
+        <a class="btn" href="pages/biodata.html">About me</a>
+        <a class="btn ghost" href="pages/gallery.html">See the gallery</a>
+      </div>
+    </div>
+
+    <!-- Live weather card: the picture changes with the real weather in Segamat (main.js) -->
+    <div class="weather-card" id="weather-card" aria-labelledby="wx-title">
+      <svg class="scene" id="scene" data-mood="sunny" data-night="0" viewBox="0 0 600 340" role="img"
+           aria-label="Animated scene of a sunny day on a sports field with a football and a goal">
+        <defs>
+          <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" style="stop-color:var(--sky-top)"/>
+            <stop offset="1" style="stop-color:var(--sky-bottom)"/>
+          </linearGradient>
+        </defs>
+        <rect width="600" height="340" fill="url(#skyGrad)"/>
+
+        <g class="stars" fill="#FBF5E6"><circle cx="60" cy="40" r="2"/><circle cx="130" cy="78" r="2"/><circle cx="210" cy="30" r="2"/><circle cx="290" cy="62" r="2"/><circle cx="360" cy="24" r="2"/><circle cx="520" cy="44" r="2"/><circle cx="566" cy="92" r="2"/><circle cx="92" cy="118" r="2"/><circle cx="330" cy="108" r="2"/><circle cx="486" cy="22" r="2"/></g>
+        <g class="sun" transform="translate(440 96)">
+          <g class="sun-rays" stroke="#FFD36B" stroke-width="5" stroke-linecap="round"><line x1="46.0" y1="0.0" x2="60.0" y2="0.0"/><line x1="32.5" y1="32.5" x2="42.4" y2="42.4"/><line x1="0.0" y1="46.0" x2="0.0" y2="60.0"/><line x1="-32.5" y1="32.5" x2="-42.4" y2="42.4"/><line x1="-46.0" y1="0.0" x2="-60.0" y2="0.0"/><line x1="-32.5" y1="-32.5" x2="-42.4" y2="-42.4"/><line x1="-0.0" y1="-46.0" x2="-0.0" y2="-60.0"/><line x1="32.5" y1="-32.5" x2="42.4" y2="-42.4"/></g>
+          <circle r="34" fill="#FFD36B"/>
+        </g>
+        <path class="moon" d="M440 58 a38 38 0 1 0 0 76 a50 50 0 0 1 0 -76z" fill="#FBF5E6"/>
+
+        <g class="cloud c1" transform="translate(50 50) scale(1)"><g class="cloud-drift"><circle cx="30" cy="34" r="22"/><circle cx="62" cy="24" r="28"/><circle cx="98" cy="36" r="20"/><rect x="12" y="34" width="106" height="22" rx="11"/></g></g>
+        <g class="cloud c2" transform="translate(270 92) scale(1.1)"><g class="cloud-drift"><circle cx="30" cy="34" r="22"/><circle cx="62" cy="24" r="28"/><circle cx="98" cy="36" r="20"/><rect x="12" y="34" width="106" height="22" rx="11"/></g></g>
+        <g class="cloud c3" transform="translate(430 26) scale(0.9)"><g class="cloud-drift"><circle cx="30" cy="34" r="22"/><circle cx="62" cy="24" r="28"/><circle cx="98" cy="36" r="20"/><rect x="12" y="34" width="106" height="22" rx="11"/></g></g>
+
+        <polygon class="bolt" points="0,0 -16,38 -3,38 -12,72 18,26 4,26 14,0" transform="translate(340 104)" fill="#FFE27A"/>
+
+        <g class="rain" stroke="#E3EEF8" stroke-width="2" stroke-linecap="round">
+        <line x1="9" y1="-24" x2="4" y2="-4" style="animation-delay:-0.85s;--ry:242px"/>
+        <line x1="34" y1="-24" x2="29" y2="-4" style="animation-delay:-0.04s;--ry:88px"/>
+        <line x1="49" y1="-24" x2="44" y2="-4" style="animation-delay:-0.52s;--ry:299px"/>
+        <line x1="67" y1="-24" x2="62" y2="-4" style="animation-delay:-0.03s;--ry:262px"/>
+        <line x1="90" y1="-24" x2="85" y2="-4" style="animation-delay:-0.06s;--ry:86px"/>
+        <line x1="112" y1="-24" x2="107" y2="-4" style="animation-delay:-0.38s;--ry:103px"/>
+        <line x1="127" y1="-24" x2="122" y2="-4" style="animation-delay:-0.57s;--ry:71px"/>
+        <line x1="153" y1="-24" x2="148" y2="-4" style="animation-delay:-0.53s;--ry:65px"/>
+        <line x1="167" y1="-24" x2="162" y2="-4" style="animation-delay:-0.04s;--ry:108px"/>
+        <line x1="188" y1="-24" x2="183" y2="-4" style="animation-delay:-0.38s;--ry:100px"/>
+        <line x1="213" y1="-24" x2="208" y2="-4" style="animation-delay:-0.28s;--ry:132px"/>
+        <line x1="225" y1="-24" x2="220" y2="-4" style="animation-delay:-0.52s;--ry:136px"/>
+        <line x1="249" y1="-24" x2="244" y2="-4" style="animation-delay:-0.09s;--ry:72px"/>
+        <line x1="273" y1="-24" x2="268" y2="-4" style="animation-delay:-0.05s;--ry:145px"/>
+        <line x1="291" y1="-24" x2="286" y2="-4" style="animation-delay:-0.61s;--ry:258px"/>
+        <line x1="316" y1="-24" x2="311" y2="-4" style="animation-delay:-0.28s;--ry:272px"/>
+        <line x1="329" y1="-24" x2="324" y2="-4" style="animation-delay:-0.27s;--ry:132px"/>
+        <line x1="355" y1="-24" x2="350" y2="-4" style="animation-delay:-0.7s;--ry:81px"/>
+        <line x1="373" y1="-24" x2="368" y2="-4" style="animation-delay:-0.27s;--ry:293px"/>
+        <line x1="389" y1="-24" x2="384" y2="-4" style="animation-delay:-0.66s;--ry:187px"/>
+        <line x1="413" y1="-24" x2="408" y2="-4" style="animation-delay:-0.88s;--ry:100px"/>
+        <line x1="432" y1="-24" x2="427" y2="-4" style="animation-delay:-0.38s;--ry:215px"/>
+        <line x1="446" y1="-24" x2="441" y2="-4" style="animation-delay:-0.84s;--ry:255px"/>
+        <line x1="464" y1="-24" x2="459" y2="-4" style="animation-delay:-0.87s;--ry:79px"/>
+        <line x1="496" y1="-24" x2="491" y2="-4" style="animation-delay:-0.5s;--ry:200px"/>
+        <line x1="509" y1="-24" x2="504" y2="-4" style="animation-delay:-0.63s;--ry:294px"/>
+        <line x1="533" y1="-24" x2="528" y2="-4" style="animation-delay:-0.72s;--ry:75px"/>
+        <line x1="545" y1="-24" x2="540" y2="-4" style="animation-delay:-0.85s;--ry:282px"/>
+        <line x1="575" y1="-24" x2="570" y2="-4" style="animation-delay:-0.6s;--ry:71px"/>
+        <line x1="595" y1="-24" x2="590" y2="-4" style="animation-delay:-0.63s;--ry:268px"/>
+        </g>
+
+        <rect x="0" y="262" width="600" height="78" style="fill:var(--ground)"/>
+        <line x1="0" y1="262" x2="600" y2="262" stroke="#fff" stroke-width="3" opacity=".8"/>
+        <path d="M505 262 V200 H575 V262" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+        <g stroke="#fff" stroke-width="1.2" opacity=".55"><line x1="520" y1="200" x2="520" y2="262"/><line x1="535" y1="200" x2="535" y2="262"/><line x1="550" y1="200" x2="550" y2="262"/><line x1="565" y1="200" x2="565" y2="262"/><line x1="505" y1="215" x2="575" y2="215"/><line x1="505" y1="230" x2="575" y2="230"/><line x1="505" y1="245" x2="575" y2="245"/></g>
+
+        <g class="ripples">
+          <ellipse cx="150" cy="270" rx="42" ry="7" style="fill:var(--puddle)" opacity=".55"/>
+          <ellipse class="ring" cx="150" cy="270" rx="42" ry="7"/>
+          <ellipse class="ring r2" cx="150" cy="270" rx="42" ry="7"/>
+        </g>
+
+        <g transform="translate(150 244)">
+          <g class="ball-move"><g class="ball-spin">
+            <circle r="18" fill="#fff" stroke="#1E2F40" stroke-width="2.5"/>
+            <polygon points="0,-8 8,-2.5 5,7 -5,7 -8,-2.5" fill="#1E2F40"/>
+            <path d="M0 -8 V-17 M8 -2.5 L16 -6 M5 7 L10 14 M-5 7 L-10 14 M-8 -2.5 L-16 -6" stroke="#1E2F40" stroke-width="1.6" fill="none"/>
+          </g></g>
+        </g>
+
+        <g class="haze-layer"><rect width="600" height="340" fill="#E6DAB8" fill-opacity=".42"/></g>
+      </svg>
+      <div class="wx-readout" aria-live="polite">
+        <p class="wx-place" id="wx-title">Segamat right now</p>
+        <p class="wx-now"><b id="wx-temp">--</b> <span id="wx-desc">Checking the sky...</span></p>
+        <p class="wx-detail" id="wx-detail"></p>
+        <p class="wx-feel" id="wx-feel"></p>
+        <p class="wx-note" id="wx-note"></p>
+      </div>
+      <div class="wx-tabs" role="group" aria-label="Try a different kind of weather">
+        <button type="button" data-mood="live" aria-pressed="true">Live weather</button>
+        <button type="button" data-mood="sunny" data-line="Sunny: I feel energised and I want to be outside." aria-pressed="false">Sunny</button>
+        <button type="button" data-mood="cloudy" data-line="Cloudy: I feel calm, and it is good weather for sports." aria-pressed="false">Cloudy</button>
+        <button type="button" data-mood="rain" data-line="Rainy: I can't play sports or go out, and I feel restless." aria-pressed="false">Rainy</button>
+        <button type="button" data-mood="storm" data-line="Stormy: I stay in where it is safe, and I feel uneasy." aria-pressed="false">Stormy</button>
+        <button type="button" data-mood="haze" data-line="Hazy: the air feels heavy, so I rest and I feel frustrated." aria-pressed="false">Hazy</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ABOUT IN BRIEF (text formatting examples) ===== -->
+<section class="section" aria-labelledby="hello-title">
+  <div class="wrap">
+    <h2 id="hello-title">Hello, I am Hannaz</h2>
+    <p>I am a <b>5<sup>th</sup>-semester</b> student studying <i>Information Management</i> at UiTM Segamat. This website is my <u>IMD318 individual project</u>: every page is written by hand in HTML, styled with my own CSS and brought to life with a little JavaScript.</p>
+    <p>Away from my laptop you will find me playing sports or planning the next trip. This site brings those two sides together with my <mark>resume</mark>, my photos and the things I have learned so far.</p>
+    <nav aria-label="On this page">
+      <ul class="jump">
+        <li><a href="#explore">Explore the map</a></li>
+        <li><a href="#pages">All pages</a></li>
+        <li><a href="#countdowns">Next match</a></li>
+      </ul>
+    </nav>
+  </div>
+</section>
+
+<!-- ===== IMAGE MAP ===== -->
+<section class="section" id="explore" aria-labelledby="explore-title">
+  <div class="wrap">
+    <h2 id="explore-title">Where would you like to start?</h2>
+    <figure class="map-wrap">
+      <!-- Image map: three clickable shapes (rect, circle, poly). Coordinates are for the real 1000 x 420 picture; main.js scales them on small screens. -->
+      <img src="images/home/interest-map.png" width="1000" height="420" usemap="#interest-map"
+           alt="Illustration of a sports pitch with three balls, a globe, and a hexagon badge labelled About. Each one is a link.">
+      <map name="interest-map" id="interest-map">
+        <area shape="rect" coords="40,60,470,360" href="pages/gallery.html#sports" alt="Sports photos" title="Sports photos">
+        <area shape="circle" coords="730,210,130" href="pages/gallery.html#travel" alt="Travel photos" title="Travel photos">
+        <area shape="poly" coords="930,152,980,181,980,239,930,268,880,239,880,181" href="pages/biodata.html" alt="About me" title="About me">
+      </map>
+      <figcaption>Click the pitch for sports, the globe for travel, or the badge to read about me.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ===== PAGE CARDS (local links) ===== -->
+<section class="section" id="pages" aria-labelledby="pages-title">
+  <div class="wrap">
+    <h2 id="pages-title">Everything on this site</h2>
+    <div class="grid grid-3">
+      <a class="card" href="pages/biodata.html"><h3>Biodata</h3><p>Who I am, my languages and my skills.</p></a>
+      <a class="card" href="pages/experience.html"><h3>Experience</h3><p>Work, projects and activities.</p></a>
+      <a class="card" href="pages/education.html"><h3>Education</h3><p>Schools, my diploma, skills and goals.</p></a>
+      <a class="card" href="pages/family.html"><h3>Family</h3><p>My parents, my seven siblings and our family events.</p></a>
+      <a class="card" href="pages/gallery.html"><h3>Gallery</h3><p>Photos of me and my friends, a video and my top 3 songs.</p></a>
+      <a class="card" href="pages/links.html"><h3>Links</h3><p>Find me on Instagram, TikTok, Telegram and Facebook.</p></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== NEXT MATCH COUNTDOWN (JavaScript) ===== -->
+<section class="band section center-section" id="countdowns" aria-labelledby="countdown-title">
+  <div class="wrap">
+    <h2 id="countdown-title">Coming up</h2>
+    <p class="center-lead">Manchester City is my favourite football club, so the thing I look forward to most each week is their next match. This countdown is here to show what is coming up in my life, and it counts down live to the next kick-off.</p>
+    <p class="center-lead">The matches are played in England, so kick-off often lands late at night or early in the morning in Malaysia. That is why every time below is shown in Malaysia time (MYT).</p>
+    <p class="center-lead">The reason for my support to this football club is due to how beautiful they play their football matches</span></p>
+    <article class="card center-card">
+      <h3>Next Manchester City match</h3>
+      <p class="next-label" id="next-match-label">Checking the fixtures...</p>
+      <p class="next-comp" id="next-match-comp"></p>
+      <!-- No date here: main.js picks the next match from the hidden fixture list below -->
+      <div class="countdown" data-target="" data-fixtures role="timer" aria-label="Countdown to the next Manchester City match">
+        <div><b data-unit="d">0</b><span>days</span></div>
+        <div><b data-unit="h">00</b><span>hours</span></div>
+        <div><b data-unit="m">00</b><span>minutes</span></div>
+        <div><b data-unit="s">00</b><span>seconds</span></div>
+      </div>
+      <p class="countdown-note">Kick-off times are in Malaysia time (MYT) and can change for TV. Check the
+        <a href="https://www.mancity.com/fixtures/mens" target="_blank" rel="noopener noreferrer">official Manchester City fixtures page<span class="visually-hidden"> (opens in a new tab)</span></a>.</p>
+      <!-- Hidden list, only used to find the next match. Kick-off times are in UTC (the Z). Keep it in date order. -->
+      <ol class="fixtures" id="fixture-list" hidden>
+          <li data-kickoff="2026-11-29T16:30:00Z"><span class="fx-match">Arsenal v Man City</span><span class="fx-comp">Premier League</span></li>
+          <li data-kickoff="2026-12-02T19:30:00Z"><span class="fx-match">Man City v Leeds United</span><span class="fx-comp">Premier League</span></li>
+          <li data-kickoff="2026-12-05T20:00:00Z"><span class="fx-match">Brentford v Man City</span><span class="fx-comp">Premier League</span></li>
+          <li data-kickoff="2026-12-08T20:00:00Z"><span class="fx-match">Barcelona v Man City</span><span class="fx-comp">Champions League</span></li>
+          <li data-kickoff="2026-12-12T17:30:00Z"><span class="fx-match">Man City v Chelsea</span><span class="fx-comp">Premier League</span></li>
+          <li data-kickoff="2026-12-15T20:00:00Z"><span class="fx-match">Man City v Bradford City</span><span class="fx-comp">Carabao Cup</span></li>
+          <li data-kickoff="2026-12-19T15:00:00Z"><span class="fx-match">Man City v Hull City</span><span class="fx-comp">Premier League</span></li>
+          <li data-kickoff="2026-12-26T20:00:00Z"><span class="fx-match">Newcastle United v Man City</span><span class="fx-comp">Premier League</span></li>
+          <li data-kickoff="2026-12-29T20:15:00Z"><span class="fx-match">Everton v Man City</span><span class="fx-comp">Premier League</span></li>
+          <li data-kickoff="2027-01-03T16:30:00Z"><span class="fx-match">Man City v Tottenham Hotspur</span><span class="fx-comp">Premier League</span></li>
+      </ol>
+    </article>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER: ownership, contact, dates ============ -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <section aria-labelledby="owner-title">
+        <h2 id="owner-title">Statement of responsibility</h2>
+        <p>This website is designed, written and maintained by <strong>Hannaz Hamsul</strong>, a Diploma in Information Management student at UiTM Segamat, as her individual project for <abbr title="Introduction to Web Content Management and Design">IMD318</abbr>. All content is &copy; 2026 Hannaz Hamsul unless stated otherwise. This is a student website and not an official <abbr title="Universiti Teknologi MARA">UiTM</abbr> website.</p>
+      </section>
+      <section aria-labelledby="contact-title">
+        <h2 id="contact-title">Author and contact</h2>
+        <address>
+          Hannaz Hamsul<br>
+          UiTM ID 2024642468 &middot; Class JSI1105D<br>
+          Diploma in Information Management, UiTM Segamat<br>
+          Email: <a href="mailto:hannazhamsul@gmail.com">hannazhamsul@gmail.com</a><br>
+          Phone: <a href="tel:+601167483837">+60 11-6748 3837</a>
+        </address>
+      </section>
+      <section aria-labelledby="dates-title">
+        <h2 id="dates-title">Dates</h2>
+        <ul>
+          <li>Created: <time datetime="2026-11-29">29 November 2026</time></li>
+          <li>Last updated: <time datetime="2026-11-29">29 November 2026</time></li>
+          <li>Information checked: <time datetime="2026-11-29">29 November 2026</time></li>
+        </ul>
+        <p><a href="pages/sitemap.html">Sitemap</a> &middot; <a href="pages/reflection.html">Reflection</a> &middot; <a href="#top">Back to top</a></p>
+      </section>
+    </div>
+    <p class="fine">Built by hand with HTML, CSS and JavaScript. No templates or website builders.</p>
+  </div>
+</footer>
+
+<button type="button" class="to-top" id="to-top" aria-label="Back to top">&uarr;</button>
+</body>
+</html>

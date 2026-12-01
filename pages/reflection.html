@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Hannaz Hamsul">
+  <meta name="description" content="Reflection on the design choices, challenges and lessons from building this website.">
+  <title>Reflection | Hannaz Hamsul</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23C6DCF0' stroke='%232F5B86' stroke-width='3'/%3E%3Cpath d='M18 20v24M18 32h12M30 20v24M36 20v24M36 32h12M48 20v24' fill='none' stroke='%231E2F40' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+
+  <!-- Fonts: Fraunces (headings) and DM Sans (body). The CSS falls back to Georgia / system fonts if offline. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;display=swap">
+
+  <!-- My own stylesheet and script -->
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/main.js" defer></script>
+</head>
+
+<body data-root="../">
+<div id="top"></div>
+<a class="skip-link" href="#main">Skip to main content</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<!-- ============ TOOLBAR: clock, accessibility tools ============ -->
+<div class="toolbar">
+  <div class="toolbar-inner">
+    <p>Time in Segamat: <span id="clock">00:00:00</span></p>
+    <div class="tools" role="group" aria-label="Reading options">
+      <button type="button" id="size-down" aria-label="Make text smaller">A&minus;</button>
+      <button type="button" id="size-up" aria-label="Make text larger">A+</button>
+      <button type="button" id="toggle-contrast" aria-pressed="false">High contrast</button>
+      <button type="button" id="toggle-textonly" aria-pressed="false">Text-only mode</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ HEADER AND NAVIGATION ============ -->
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html"><img src="../images/logo.svg" width="36" height="36" alt="">Hannaz Hamsul</a>
+    <nav class="main-nav" aria-label="Main">
+      <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../pages/biodata.html">Biodata</a></li>
+          <li><a href="../pages/experience.html">Experience</a></li>
+          <li><a href="../pages/education.html">Education</a></li>
+          <li><a href="../pages/family.html">Family</a></li>
+          <li><a href="../pages/gallery.html">Gallery</a></li>
+          <li><a href="../pages/links.html">Links</a></li>
+      </ul>
+    </nav>
+    <form id="search-form" class="search" role="search">
+      <label class="visually-hidden" for="site-search">Search this site</label>
+      <input id="site-search" type="search" placeholder="Search this site" autocomplete="off">
+      <ul id="search-results" class="search-results" aria-live="polite" hidden></ul>
+    </form>
+  </div>
+</header>
+
+<!-- ============ MAIN CONTENT ============ -->
+<main id="main">
+<!-- ===== PAGE HEADING ===== -->
+<section class="page-head">
+  <div class="wrap">
+    <p class="crumbs"><a href="../index.html">Home</a> / Reflection</p>
+    <h1>Reflection</h1>
+    <p>Design choices, challenges and lessons from building this website for IMD318.</p>
+      <nav aria-label="On this page">
+      <ul class="jump">
+        <li><a href="#design">Design choices</a></li>
+        <li><a href="#challenges">Challenges</a></li>
+        <li><a href="#lessons">Lessons</a></li>
+      </ul>
+      </nav>
+  </div>
+</section>
+
+<section class="section" id="design" aria-labelledby="design-title">
+  <div class="wrap">
+    <h2 id="design-title">Design choices</h2>
+    <p>I wanted a site that feels calm and easy to read, so I chose a clean, minimal look with <b>soft blue and cream</b>. The cream background is gentler than pure white for long reading, and the blue reminds me of open skies, which suits my love of travel. Dark navy text keeps everything easy to read against both colours.</p>
+    <p>I wrote all the CSS myself and organised it around a small set of variables for colours, fonts and spacing, so one change updates the whole site. Headings use a serif typeface and body text uses a clean sans-serif. I kept the layout consistent: the same header, navigation and footer on every page, so visitors always know where they are.</p>
+    <p>I chose to be bold in only one place: the home page. Its picture shows the real weather in Segamat, with sun, cloud, rain, a storm or haze falling on a sports field, and a short line says how that weather changes my mood and my plans. It is the part of the site that is most about me, so everything else stays quiet.</p>
+    <p>Accessibility shaped many decisions: a skip link, descriptive alt text, adjustable text size, a high-contrast mode, a text-only mode and clear keyboard focus. I also added a site search and a sitemap so people can find content quickly.</p>
+  </div>
+</section>
+
+<section class="band section" id="challenges" aria-labelledby="challenges-title">
+  <div class="wrap">
+    <h2 id="challenges-title">Challenges</h2>
+    <ul class="tick-list">
+      <li><strong>The image map.</strong> The clickable areas are measured in pixels for the full-size picture, so they stopped lining up when the image shrank on small screens. I solved it with a short script that rescales the coordinates.</li>
+      <li><strong>The skills table.</strong> Using <code>rowspan</code> and <code>colspan</code> means every row must add up to the same number of columns. I had to count the cells carefully so the table lined up.</li>
+      <li><strong>The fixture countdown.</strong> Match times are published in UK time, but I live in Malaysia. I stored each kick-off in UTC and let JavaScript convert it to Malaysia time and pick the next match by itself.</li>
+      <li><strong>Live weather.</strong> The weather comes from a free online service. It can fail when the visitor is offline, so I made the page keep working with a weather picker and a clear message instead of an error.</li>
+      <li><strong>File paths.</strong> Pages inside the <code>pages</code> folder need <code>../</code> to reach the CSS, images and scripts, and one wrong path breaks a style or picture.</li>
+      <li><strong>Small screens.</strong> Wide tables and the navigation bar needed extra care so nothing overflowed on a phone.</li>
+      <li><strong>The photos.</strong>My pictures have different orientations, including portrait and landscape. I tried adjusting the CSS to make them look consistent, but some images still did not fit properly within the gallery.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="lessons" aria-labelledby="lessons-title">
+  <div class="wrap">
+    <h2 id="lessons-title">Lessons learned</h2>
+    <ol>
+      <li>Plan the pages and structure first. It makes writing the HTML much faster.</li>
+      <li>Semantic HTML (headings, lists, landmarks) gives structure for free and helps accessibility.</li>
+      <li>Consistent file names and folders (lower-case, no spaces) keep links working, especially once the site is hosted online.</li>
+      <li>Comments in the code help me, and anyone reading it, understand what each part is for.</li>
+      <li>Testing on different screen sizes early saves time later.</li>
+      <li> I learned that using specific classes and IDs helps me style individual elements without accidentally changing other parts of the website.</li>
+    </ol>
+    <p>If I continued this project, I would add a contact form, more pages about my travels and real match statistics.</p>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER: ownership, contact, dates ============ -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <section aria-labelledby="owner-title">
+        <h2 id="owner-title">Statement of responsibility</h2>
+        <p>This website is designed, written and maintained by <strong>Hannaz Hamsul</strong>, a Diploma in Information Management student at UiTM Segamat, as her individual project for <abbr title="Introduction to Web Content Management and Design">IMD318</abbr>. All content is &copy; 2026 Hannaz Hamsul unless stated otherwise. This is a student website and not an official <abbr title="Universiti Teknologi MARA">UiTM</abbr> website.</p>
+      </section>
+      <section aria-labelledby="contact-title">
+        <h2 id="contact-title">Author and contact</h2>
+        <address>
+          Hannaz Hamsul<br>
+          UiTM ID 2024642468 &middot; Class JSI1105D<br>
+          Diploma in Information Management, UiTM Segamat<br>
+          Email: <a href="mailto:hannazhamsul@gmail.com">hannazhamsul@gmail.com</a><br>
+          Phone: <a href="tel:+601167483837">+60 11-6748 3837</a>
+        </address>
+      </section>
+      <section aria-labelledby="dates-title">
+        <h2 id="dates-title">Dates</h2>
+        <ul>
+          <li>Created: <time datetime="2026-11-29">29 November 2026</time></li>
+          <li>Last updated: <time datetime="2026-11-29">29 November 2026</time></li>
+          <li>Information checked: <time datetime="2026-11-29">29 November 2026</time></li>
+        </ul>
+        <p><a href="../pages/sitemap.html">Sitemap</a> &middot; <a href="../pages/reflection.html">Reflection</a> &middot; <a href="#top">Back to top</a></p>
+      </section>
+    </div>
+    <p class="fine">Built by hand with HTML, CSS and JavaScript. No templates or website builders.</p>
+  </div>
+</footer>
+
+<button type="button" class="to-top" id="to-top" aria-label="Back to top">&uarr;</button>
+</body>
+</html>
